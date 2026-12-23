@@ -4,6 +4,7 @@ import { HeaderComponentComponent } from './header-component.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('HeaderComponentComponent', () => {
   let component: HeaderComponentComponent;
   let fixture: ComponentFixture<HeaderComponentComponent>;
@@ -11,7 +12,7 @@ describe('HeaderComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HeaderComponentComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

@@ -4,6 +4,7 @@ import { MainLayoutComponent } from './main-layout.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('MainLayoutComponent', () => {
   let component: MainLayoutComponent;
   let fixture: ComponentFixture<MainLayoutComponent>;
@@ -11,7 +12,7 @@ describe('MainLayoutComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MainLayoutComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

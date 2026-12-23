@@ -8,6 +8,7 @@ import { TaskServiceService } from '../../Services/task-service.service';
 import { Task } from '../../interfaces/Task'; 
 import { provideToastr } from 'ngx-toastr';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('TaskListComponentComponent', () => {
   let component: TaskListComponentComponent;
   let fixture: ComponentFixture<TaskListComponentComponent>;
@@ -24,7 +25,7 @@ describe('TaskListComponentComponent', () => {
     await TestBed.configureTestingModule({
      
       imports: [TaskListComponentComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         provideToastr(),
       
         { provide: ActivatedRoute, useValue: activatedRouteMock },

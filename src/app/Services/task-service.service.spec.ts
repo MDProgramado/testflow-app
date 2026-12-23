@@ -4,13 +4,14 @@ import { TaskServiceService } from './task-service.service';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
 
+import { provideFirebaseTesting } from '../../testing/firebase-testing';
 describe('TaskServiceService', () => {
   let service: TaskServiceService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

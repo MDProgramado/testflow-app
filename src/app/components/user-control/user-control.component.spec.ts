@@ -2,12 +2,14 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserControlComponent } from './user-control.component';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('UserControlComponent', () => {
   let component: UserControlComponent;
   let fixture: ComponentFixture<UserControlComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...provideFirebaseTesting()],
       imports: [UserControlComponent]
     })
     .compileComponents();

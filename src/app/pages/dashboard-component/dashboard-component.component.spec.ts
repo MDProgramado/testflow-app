@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
 import { provideToastr } from 'ngx-toastr';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('DashboardComponentComponent', () => {
   let component: DashboardComponentComponent;
   let fixture: ComponentFixture<DashboardComponentComponent>;
@@ -13,7 +14,7 @@ describe('DashboardComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DashboardComponentComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         provideToastr(),
         {
           provide: ActivatedRoute,
