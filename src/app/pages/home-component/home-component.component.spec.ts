@@ -8,6 +8,7 @@ import { of } from 'rxjs';
 import { TaskServiceService } from '../../Services/task-service.service'; 
 import { provideToastr } from 'ngx-toastr';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('HomeComponentComponent', () => {
   let component: HomeComponentComponent;
   let fixture: ComponentFixture<HomeComponentComponent>;
@@ -21,7 +22,7 @@ describe('HomeComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HomeComponentComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         provideToastr(),
         { provide: ActivatedRoute, useValue: activatedRouteMock }
       

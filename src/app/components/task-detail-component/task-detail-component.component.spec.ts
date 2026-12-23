@@ -5,6 +5,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { ToastrModule } from 'ngx-toastr';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('TaskDetailComponentComponent', () => {
   let component: TaskDetailComponentComponent;
   let fixture: ComponentFixture<TaskDetailComponentComponent>;
@@ -12,7 +13,7 @@ describe('TaskDetailComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TaskDetailComponentComponent, HttpClientTestingModule, ToastrModule.forRoot()],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

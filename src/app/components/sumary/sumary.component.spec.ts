@@ -5,6 +5,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('SumaryComponent', () => {
   let component: SumaryComponent;
   let fixture: ComponentFixture<SumaryComponent>;
@@ -12,7 +13,7 @@ describe('SumaryComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SumaryComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {
