@@ -11,6 +11,9 @@ o administrador acompanha tudo num painel.
 
 ### [Demonstração ao vivo](https://testflow-app-seven.vercel.app/)
 
+A página inicial é aberta. As telas de tarefas e o dashboard pedem login; para um usuário de teste, fale comigo pelo
+GitHub.
+
 ---
 
 ## O problema
@@ -59,11 +62,6 @@ npm start
 ```
 
 Acesse `http://localhost:4200`.
-
-## 🧠 Requisitos de Login
-
-- **Usuário:** admin1@gmail.com 
-- **Senha:** admin123
 
 ## Capturas de tela
 
