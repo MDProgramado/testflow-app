@@ -1,162 +1,109 @@
+# TaskFlow
 
- # TestflowApp
+Gerenciador de tarefas de produção e manutenção para uma fábrica. Operadores e técnicos veem as tarefas do seu setor, e
+o administrador acompanha tudo num painel.
 
-O *TaskFlow – Gerenciador de Tarefas de Produção e Manutenção* é um sistema simples de gerenciamento de tarefas que visa otimizar e organizar a execução de tarefas diárias em uma fábrica ou ambiente industrial. Ele facilita a visualização e o acompanhamento de tarefas, tanto para operadores quanto para técnicos de manutenção, com o objetivo de *aumentar a eficiência e minimizar falhas ou atrasos* no processo de produção.
+[![CI](https://github.com/MDProgramado/testflow-app/actions/workflows/ci.yml/badge.svg)](https://github.com/MDProgramado/testflow-app/actions/workflows/ci.yml)
+![GitHub last commit](https://img.shields.io/github/last-commit/MDProgramado/testflow-app)
 
----
+> **Projeto de curso.** Foi o Trabalho de Conclusão de Curso do programa Ford Enter. Os depoimentos, clientes,
+> percentuais e planos da página inicial são **fictícios**, só para compor a página de apresentação.
 
-
-
-
-![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg) ![GitHub last commit](https://img.shields.io/github/last-commit/MDProgramado/testflow-app) ![Status](https://img.shields.io/badge/status-conclu%C3%ADdo-green)
-
-# Motivação / O Problema:
-
- "Este projeto foi desenvolvido como o Trabalho de Conclusão de Curso do projeto Ford Enter, com o objetivo de aplicar na prática os conceitos de desenvolvimento Front-end com Angular em um cenário próximo da realidade industrial."
-# Desafios e Aprendizados:
-
-Adoção de Standalone Components no Angular 19: O maior desafio foi estruturar todo o projeto utilizando a arquitetura de componentes standalone, abandonando os NgModules. Isso me forçou a entender mais a fundo o sistema de injeção de dependências e o roteamento do Angular.
-
-Integração de Gráficos Dinâmicos: Integrar o Chart.js com o ciclo de vida dos componentes Angular para exibir dados em tempo real do dashboard foi complexo. Aprendi a gerenciar o estado dos gráficos e a atualizá-los eficientemente quando os dados da API mudavam.
-
-Criação de uma API Mock: Para ter um ambiente de desenvolvimento robusto, precisei criar uma API mock com Node.js e json-server. Foi meu primeiro contato com a criação de um backend simples, o que me deu uma melhor compreensão da comunicação cliente-servidor.
-
-### 🚀 [Acesse a demonstração ao vivo aqui!](https://testflow-app-seven.vercel.app/) 🚀
-
-## 📸 Capturas de Tela do projeto
-
-### Tela de HomePage
-
-![Tela de HomePage](./sreenshort/print-homePage.png)
----
-### Login
-![Tela Login](./sreenshort/print-loginPage.png)
-
----
-### Tarefas
-![Tela de Tarefas](./sreenshort/print-taskPage.png)
----
-
-### Dashboard
-![Tela de Dashboard](./sreenshort/print-dashboard.png)
----
-
-
-## 🚀 Funcionalidades do TestflowApp
-
-#### 1. *Cadastro e Acompanhamento de Tarefas*
-
-Cada tarefa tem:
-
-* *Título*: Nome da tarefa.
-* *Descrição*: Detalhes ou instruções sobre o que precisa ser feito.
-* *Status*: Indicadores de progresso, como "Pendente", "Em Progresso" ou "Concluída".
-* *Responsável*: Atribuição de tarefas para um operador ou técnico.
-* *Prazo de Conclusão*: Quando a tarefa precisa ser finalizada.
-
-#### 2. *Interface Simples e Intuitiva*
-
-A aplicação pode ter:
-
-* *Dashboard*: Um painel com tarefas pendentes e concluídas, além de gráficos simples de desempenho.
-* *Lista de Tarefas*: Exibição de todas as tarefas programadas, com filtros por status, operador ou prazo.
-* *Formulário de Tarefa*: Para criar ou editar tarefas, permitindo adicionar descrições detalhadas e definir o status e responsável.
-
-
-#### 3. *Relatórios e Performance*
-
-* *Relatório de Tarefas Concluídas*: Para que supervisores possam monitorar a produtividade de cada operador e o tempo médio de execução das tarefas.
-* *Gráficos de Desempenho: Gráficos simples usando **Chart.js* e *ngx-charts*, como total de tarefas concluídas por dia, tempo médio de execução, etc.
+### [Demonstração ao vivo](https://testflow-app-seven.vercel.app/)
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## O problema
 
-- **Angular 19 (Standalone Components)**
-- **Bootstrap 5.3**
-- **TypeScript**
-- **Node.js (API interna)**
-- **SCSS/CSS modularizado**
-- **Angular Material (em partes)**
-- **Chart.js (para gráficos)**
-- **ngx-charts**
+Numa linha de produção, as tarefas do dia e as de manutenção se perdem em papel e mensagens. Fica difícil saber o que
+está pendente, quem é o responsável e o que já atrasou.
 
----
+## O que o sistema faz
 
-## ▶️ Como Rodar o Projeto
+- **Tarefas** com título, descrição, status (Pendente, Em andamento, Concluída), responsável, prioridade e prazo.
+- **Acesso por papel e setor:**
+  - o **admin** vê e cria tarefas de todos os setores e cadastra usuários;
+  - o **editor** só vê e cria tarefas do próprio setor.
+- **Notificações** de tarefas com prazo vencendo.
+- **Dashboard** com gráficos (Chart.js) por status e por setor.
+- **Relatório em PDF** das tarefas (jsPDF).
 
-### 🔧 API (Mock interna)
-1. Acesse a pasta do projeto
-2. Inicie a API mock (caso ativada via script):
-   ```bash
-   npm start
-   ```
+## Decisões e trade-offs
 
-### 🖥️ Frontend
-1. Instale as dependências:
-   ```bash
-   npm install, npm install @angular, npm install bootstrap, npm install chart.js, npm install ngx-charts, 
-   ```
-2. Rode o servidor de desenvolvimento:
-   ```bash
-   ng serve
-   ```
-3. Acesse em: `http://localhost:4200`
+| Decisão | Por quê | Custo |
+|---|---|---|
+| Firebase (Auth + Firestore) no lugar de um back-end próprio | Login e banco prontos, sem servidor para manter num projeto de curso | A regra de acesso precisa estar nas regras do Firestore, não só nas telas |
+| Componentes standalone do Angular 19, sem NgModules | É o caminho atual do Angular; menos código de configuração | Exigiu entender melhor a injeção de dependências e o roteamento |
+| Papel e setor guardados em `users/{uid}` | Simples de ler nas telas e nos guards | Os guards do Angular só escondem telas; quem protege os dados são as regras do Firestore |
 
----
+No começo o projeto usava uma API mock com json-server. Depois os serviços passaram a usar o Firebase, e a API mock saiu.
+
+## Testes
+
+```bash
+npm test -- --watch=false --browsers=ChromeHeadless
+```
+
+São 27 testes unitários (Karma + Jasmine), rodados na CI a cada PR junto com o build. Os testes usam um projeto
+Firebase falso (`src/testing/firebase-testing.ts`) e não acessam o projeto real.
+
+## Como rodar
+
+Pré-requisito: Node.js 20 ou mais novo.
+
+```bash
+git clone https://github.com/MDProgramado/testflow-app.git
+cd testflow-app
+npm install
+npm start
+```
+
+Acesse `http://localhost:4200`.
 
 ## 🧠 Requisitos de Login
 
 - **Usuário:** admin1@gmail.com 
 - **Senha:** admin123
 
----
+## Capturas de tela
 
-## 📁 Estrutura de Pastas (resumo)
+### Página inicial
+![Página inicial](./sreenshort/print-homePage.png)
+
+### Login
+![Login](./sreenshort/print-loginPage.png)
+
+### Tarefas
+![Tarefas](./sreenshort/print-taskPage.png)
+
+### Dashboard
+![Dashboard](./sreenshort/print-dashboard.png)
+
+## Tecnologias
+
+- Angular 19 (componentes standalone) e TypeScript
+- Firebase Authentication e Cloud Firestore (`@angular/fire`)
+- Bootstrap 5.3 e Bootstrap Icons
+- Chart.js, jsPDF, ngx-toastr e SweetAlert2
+- Karma e Jasmine nos testes
+
+## Estrutura de pastas (resumo)
 
 ```
-📦 backend
-├── db.json
-├── api
-│   ├── index.js
-
-📦 projeto-angular
-├── src
-│   ├── app
-│   │   ├── home=page/
-│   │   ├── login/
-│   │   ├── home/
-│   │   ├── header/
-│   │   ├── task-list/
-│   │   ├── task-detail/
-│   │   ├── task-form/
-│   │   ├── sumary/
-│   │   ├── services/services/
-│   │   ├── app.routes.ts
-│   ├── main.ts
-├── angular.json
-├── package.json
+src/
+├── app/
+│   ├── components/   # cabeçalho, notificações, lista, detalhe e formulário de tarefa, controle de usuários
+│   ├── pages/        # página inicial, login, dashboard, LGPD
+│   ├── Services/     # tarefas, usuários, login, notificações, relatório
+│   ├── guards/       # login, admin e permissão por setor
+│   ├── interfaces/
+│   └── app.routes.ts
+├── environments/     # configuração pública do Firebase
+└── testing/          # Firebase falso para os testes
 ```
 
----
+## Autor
 
-
-
----
-
-## 👨‍💻 Autor
-
-**Maicon Douglas Alves De Oliveira**  
-Estudante de engenharia da computação pela UFBA - Ciência e Tecnologia  
+**Maicon Douglas Alves De Oliveira**
+Estudante de engenharia da computação pela UFBA
 [GitHub - @MDProgramado](https://github.com/MDProgramado/)
-
-
-
-
-
-
-
-
-
-
-
