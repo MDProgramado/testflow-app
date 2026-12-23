@@ -7,6 +7,7 @@ import { of } from 'rxjs';
 import { ToastrModule } from 'ngx-toastr';
 
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('TaskFormComponentComponent', () => {
   let component: TaskFormComponentComponent;
   let fixture: ComponentFixture<TaskFormComponentComponent>;
@@ -14,7 +15,7 @@ describe('TaskFormComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TaskFormComponentComponent, HttpClientTestingModule, ToastrModule.forRoot()],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

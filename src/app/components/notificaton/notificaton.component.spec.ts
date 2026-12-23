@@ -4,6 +4,7 @@ import { NotificatonComponent } from './notificaton.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('NotificatonComponent', () => {
   let component: NotificatonComponent;
   let fixture: ComponentFixture<NotificatonComponent>;
@@ -11,7 +12,7 @@ describe('NotificatonComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NotificatonComponent, HttpClientTestingModule],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {

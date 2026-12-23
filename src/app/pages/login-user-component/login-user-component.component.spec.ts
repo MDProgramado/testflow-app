@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { ToastrModule } from 'ngx-toastr';
 
 
+import { provideFirebaseTesting } from '../../../testing/firebase-testing';
 describe('LoginUserComponentComponent', () => {
   let component: LoginUserComponentComponent;
   let fixture: ComponentFixture<LoginUserComponentComponent>;
@@ -13,7 +14,7 @@ describe('LoginUserComponentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LoginUserComponentComponent, HttpClientTestingModule, ToastrModule.forRoot()],
-      providers: [
+      providers: [...provideFirebaseTesting(), 
         {
           provide: ActivatedRoute,
           useValue: {
